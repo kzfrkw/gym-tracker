@@ -1,11 +1,11 @@
 {
-    "name": "gym_tracker",
-    "short_name": "gym_tracker",
+    "name": "Gym Tracker",
+    "short_name": "Gym",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#2196F3",
+    "description": "トレーニング記録",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

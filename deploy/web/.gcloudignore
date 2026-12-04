@@ -1,0 +1,4 @@
+# Cloud Build に送るファイル（public/ は送る必要がある）
+.gcloudignore
+.gitignore
+deploy.sh

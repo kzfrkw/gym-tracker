@@ -6,6 +6,7 @@
 - Firebase（Firestore + Authentication）
 - flutter_riverpod v3（状態管理）
 - iOS最小バージョン: 15.0
+- Web（Flutter Web → Cloud Run 配信）: 詳細は `docs/web-app-plan.md`
 
 ## アーキテクチャ
 
@@ -53,3 +54,9 @@ lib/
 - `SetRecord` は `exerciseId` に直接紐づく（パターン変更後も過去データが壊れない）
 - `PatternExercise` は中間テーブル（パターンの柔軟な組み替え対応）
 - Firestore パス: `users/{userId}/exercises|workoutPatterns|setRecords|workoutSessions`
+
+## Web 版のルール
+
+- 同じコードを iOS と Web でビルドする。プラットフォーム差分は `kIsWeb` で分岐し、repository / service 層に閉じ込める（例: `AuthRepository` のログイン方法）
+- Web 非対応のパッケージを追加しない（追加時は pub.dev の Platform に Web があるか確認）
+- デプロイ: `./deploy/web/deploy.sh`（ローカルで `flutter build web` → Cloud Run `gym-tracker-web`）
