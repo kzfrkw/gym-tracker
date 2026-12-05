@@ -78,6 +78,11 @@ Cloud Run (asia-northeast1)  ── nginx が build/web を配信するだけ
   - まずは Safari のタブで一度ログイン（ログイン状態は IndexedDB に保存されるので基本的に再ログイン不要）
   - だめなら `signInWithRedirect` + 自ドメインでの `/__/auth/*` リバースプロキシ（Firebase 公式の Safari 対策）。独自ドメインが必要になる
 - **初回ロードが重い**（CanvasKit 等で数MB）。2回目以降はキャッシュされる
+- **【対応済み 2026-12-05】iPhone で Firestore の結果が約30秒遅れる**
+  - 症状: iPhone の Safari / Chrome（WebKit）で、画面表示まで最大40秒程度かかる（Mac の Chrome では1秒程度）
+  - 原因: Firestore の WebChannel（ストリーミング受信）の応答が WebKit 内で溜め込まれ、約30秒ごとの通信の区切りまでアプリに渡らない。Safari Web インスペクタで、問い合わせ送信は即完了・受信用 `channel` が 30秒・フォント取得はデータ到着直後、を確認
+  - 対応: Web のみ `webExperimentalForceLongPolling: true`（`lib/repositories/firestore_config.dart`、`main.dart` で初期化直後に呼ぶ）
+- **絵文字は使わない**: Flutter Web は絵文字表示時にカラー絵文字フォントを外部取得・処理するため、UI のアイコンは Material Icons を使う
 - **月・日の範囲検索のタイムゾーン**: `WorkoutSessionRepository.getByMonth/getByDate` は `Z` なしのローカル時刻文字列で、UTC（`Z` 付き）で保存された `date` と文字列比較している。JST だと月初・日の変わり目で最大9時間ずれる可能性あり（iOS 版と共通の既存課題）
 
 ## 5. 今後やること
