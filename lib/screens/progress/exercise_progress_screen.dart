@@ -78,7 +78,7 @@ class _BestRecordCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Text('🏆', style: TextStyle(fontSize: 28)),
+          const Icon(Icons.emoji_events, color: Color(0xFFFFC107), size: 28),
           const SizedBox(width: 16),
           _StatItem(label: 'ベスト重量', value: '${bestWeight.toStringAsFixed(bestWeight == bestWeight.truncateToDouble() ? 0 : 1)}kg'),
           const SizedBox(width: 24),

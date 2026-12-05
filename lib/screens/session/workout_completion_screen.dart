@@ -108,7 +108,7 @@ class WorkoutCompletionScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('🏋️', style: TextStyle(fontSize: 36)),
+          const Icon(Icons.fitness_center, color: Colors.white, size: 36),
           const SizedBox(height: 8),
           const Text(
             'トレーニング完了！',
